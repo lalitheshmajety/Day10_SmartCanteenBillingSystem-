@@ -1,0 +1,91 @@
+#include<stdio.h>
+
+int main()
+{
+    int customers, num_items, code, quantity;
+    float bill, total_bill, discount, final_bill, total_revenue = 0;
+    char name[50];
+
+    printf("Enter total number of customers: ");
+    scanf("%d", &customers);
+
+    for(int i = 1; i <= customers; i++)
+    {
+        printf("\n--- Customer %d ---\n", i);
+        printf("Enter customer name: ");
+        scanf("%s", name);
+
+        printf("Enter number of items: ");
+        scanf("%d", &num_items);
+
+        total_bill = 0;
+
+        printf("\nMenu Card:\n");
+        printf("Code\tItem Name\tBill (₹)\n");
+        printf("1\tSandwich\t80\n");
+        printf("2\tBurger\t\t120\n");
+        printf("3\tPizza Slice\t150\n");
+        printf("4\tCoffee\t\t60\n");
+        printf("5\tJuice\t\t50\n");
+
+        for(int j = 1; j <= num_items; j++)
+        {
+            printf("\nEnter item code: ");
+            scanf("%d", &code);
+            printf("Enter quantity: ");
+            scanf("%d", &quantity);
+
+            if(code == 1)
+                bill = 80 * quantity;
+            else if(code == 2)
+                bill = 120 * quantity;
+            else if(code == 3)
+                bill = 150 * quantity;
+            else if(code == 4)
+                bill = 60 * quantity;
+            else if(code == 5)
+                bill = 50 * quantity;
+            else
+            {
+                printf("Invalid item code!\n");
+                bill = 0;
+            }
+
+            total_bill += bill;
+
+            if(code == 1)
+                printf("Sandwich x %d = ₹%.2f\n", quantity, bill);
+            else if(code == 2)
+                printf("Burger x %d = ₹%.2f\n", quantity, bill);
+            else if(code == 3)
+                printf("Pizza Slice x %d = ₹%.2f\n", quantity, bill);
+            else if(code == 4)
+                printf("Coffee x %d = ₹%.2f\n", quantity, bill);
+            else if(code == 5)
+                printf("Juice x %d = ₹%.2f\n", quantity, bill);
+        }
+
+        printf("Total: ₹%.2f\n", total_bill);
+
+        if(total_bill > 500)
+        {
+            discount = total_bill * 0.10;
+            final_bill = total_bill - discount;
+            printf("Discount (10%%): ₹%.2f\n", discount);
+        }
+        else
+        {
+            discount = 0;
+            final_bill = total_bill;
+        }
+
+        printf("Final Bill: ₹%.2f\n", final_bill);
+        total_revenue += final_bill;
+    }
+
+    printf("\n================== Canteen Summary ==================\n");
+    printf("Total Customers Served: %d\n", customers);
+    printf("Total Revenue: ₹%.2f\n", total_revenue);
+    printf("=====================================================\n");
+
+}
